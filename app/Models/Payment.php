@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Domain\Payments\Enum\PaymentStatus;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Payment extends Model
 {
@@ -28,9 +28,15 @@ class Payment extends Model
     {
         return [
             'amount_minor' => 'integer',
+            'status' => PaymentStatus::class,
             'metadata' => 'array',
             'paid_at' => 'datetime',
             'expires_at' => 'datetime',
         ];
+    }
+
+    public function isPaid(): bool
+    {
+        return $this->status === PaymentStatus::Paid;
     }
 }
