@@ -31,6 +31,7 @@ class PaymentTest extends TestCase
         $payment = Payment::sole();
         $this->assertSame(PaymentStatus::Pending, $payment->status);
         $this->assertNotNull($payment->provider_payment_id);
+        $this->assertNotNull($payment->confirmation_url);
     }
 
     public function test_rejects_unknown_provider(): void

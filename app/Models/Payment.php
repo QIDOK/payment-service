@@ -15,6 +15,7 @@ class Payment extends Model
     protected $fillable = [
         'provider',
         'provider_payment_id',
+        'confirmation_url',
         'amount_minor',
         'currency',
         'status',

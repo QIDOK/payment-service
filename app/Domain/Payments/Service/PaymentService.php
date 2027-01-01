@@ -45,6 +45,7 @@ final class PaymentService
             }
 
             $payment->provider_payment_id = $created->externalId;
+            $payment->confirmation_url = $created->confirmationUrl;
             $this->transition($payment, PaymentStatus::Pending);
 
             return $payment->refresh();
