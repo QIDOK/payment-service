@@ -31,7 +31,7 @@ class PaymentController extends Controller
             metadata: $validated['metadata'] ?? [],
         );
 
-        $payment = $this->payments->create($data);
+        $payment = $this->payments->create($data, $request->header('Idempotency-Key'));
 
         return (new PaymentResource($payment))
             ->response()

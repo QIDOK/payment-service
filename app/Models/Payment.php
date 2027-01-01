@@ -20,6 +20,7 @@ class Payment extends Model
         'currency',
         'status',
         'description',
+        'idempotency_key',
         'metadata',
         'paid_at',
         'expires_at',
